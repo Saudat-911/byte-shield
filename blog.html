@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Byte Shield</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #f8fafc;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: #0a0e27;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+
+        .logo img{
+            width: 100px;
+            height: 100px;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #60a5fa;
+            flex-shrink: 0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ef4444;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 22px;
+            color: #fff;
+            font-size: 1.15rem;
+        }
+
+        .header-icons i {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .header-icons i:hover {
+            color: #60a5fa;
+        }
+
+        /* ========== BLOG HERO ========== */
+        .blog-hero {
+            height: 420px;
+            background: linear-gradient(rgba(10, 14, 39, 0.55), rgba(10, 14, 39, 0.55)),
+                        url('./images/Cybersecurity\ &\ Ethical\ Hacking_\ A\ Comprehensive___.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+
+        .blog-hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .blog-hero .breadcrumb {
+            display: inline-block;
+            border: 1.5px solid rgba(255,255,255,0.7);
+            padding: 8px 22px;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #ef4444;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .blog-hero .breadcrumb:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #fff;
+        }
+
+        /* ========== BLOG CONTENT ========== */
+        .blog-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 30px 100px;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* Left - Posts */
+        .posts-column {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .post-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .post-card .post-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post-card .post-body {
+            padding: 32px 36px 36px;
+        }
+
+        .post-card h2 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .post-card h2 a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .post-card h2 a:hover {
+            color: #ef4444;
+        }
+
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 18px;
+        }
+
+        .post-meta i {
+            margin-right: 5px;
+        }
+
+        .post-excerpt {
+            color: #475569;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .read-more {
+            color: #0f172a;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.25s;
+        }
+
+        .read-more:hover {
+            color: #ef4444;
+        }
+
+        /* Featured illustration above first post */
+        .featured-illustration {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            display: block;
+        }
+
+        /* Right Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .widget {
+            background: #fff;
+            border-radius: 10px;
+            padding: 26px 24px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .widget h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .widget h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #0f172a;
+        }
+
+        /* Search */
+        .search-form {
+            display: flex;
+            margin-top: 16px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            border-right: none;
+            border-radius: 6px 0 0 6px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-form input:focus {
+            border-color: #3b82f6;
+        }
+
+        .search-form button {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-left: none;
+            padding: 0 18px;
+            border-radius: 0 6px 6px 0;
+            cursor: pointer;
+            font-weight: 500;
+            color: #475569;
+            transition: background 0.25s;
+        }
+
+        .search-form button:hover {
+            background: #e2e8f0;
+        }
+
+        /* Recent Posts */
+        .recent-posts {
+            list-style: none;
+            margin-top: 18px;
+        }
+
+        .recent-posts li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .recent-posts li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .recent-posts a {
+            color: #334155;
+            text-decoration: none;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            transition: color 0.25s;
+        }
+
+        .recent-posts a:hover {
+            color: #ef4444;
+        }
+
+        /* Recent Comments */
+        .no-comments {
+            margin-top: 16px;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Archives & Categories */
+        .widget-list {
+            list-style: none;
+            margin-top: 16px;
+        }
+
+        .widget-list li {
+            margin-bottom: 10px;
+        }
+
+        .widget-list a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.25s;
+        }
+
+        .widget-list a:hover {
+            color: #ef4444;
+        }
+
+        /* Tags Cloud */
+        .tags-cloud {
+            margin-top: 16px;
+            min-height: 40px;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0a0e27;
+            color: #cbd5e1;
+            padding: 0;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+            gap: 0;
+        }
+
+        .footer-brand {
+            background: linear-gradient(160deg, #7c3aed 0%, #db2777 100%);
+            padding: 50px 36px;
+            color: #fff;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 22px;
+            font-size: 1.35rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            margin-bottom: 28px;
+            opacity: 0.95;
+        }
+
+        .footer-contact p {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .footer-col {
+            padding: 50px 30px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #60a5fa;
+        }
+
+        .newsletter h4 {
+            margin-bottom: 18px;
+        }
+
+        .social-label {
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            color: #e2e8f0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+        }
+
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            border: 1.5px solid #475569;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding: 22px 60px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 52px;
+            height: 52px;
+            background: #ef4444;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .blog-content {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+            .blog-hero h1 {
+                font-size: 2.6rem;
+            }
+            header {
+                padding: 0 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="./images/BYTE SHIELD LOGO.fw.png" alt="">
+            BYTE SHIELD
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Our Services</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="blog.html" class="active">Blog</a>
+        </nav>
+        <div class="header-icons">
+            <i class="fas fa-shopping-bag"></i>
+            <i class="fas fa-search"></i>
+        </div>
+    </header>
+
+    <!-- BLOG HERO -->
+    <section class="blog-hero">
+        <h1>Blog - Byte Shields</h1>
+        <a href="index.html" class="breadcrumb">Home</a>
+    </section>
+
+    <!-- BLOG CONTENT -->
+    <div class="blog-content">
+        <!-- LEFT: Posts -->
+        <div class="posts-column">
+
+            <!-- Featured illustration -->
+            <img src="./images/Stay Ahead of Cyber Threats!.jfif" 
+                 alt="Cyber illustration" class="featured-illustration"
+                 style="border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+
+            <!-- Post 1 -->
+            <article class="post-card">
+                 <img src="./images/183029172352192007.jpg" alt="Cyber threat monitoring" class="post-image">
+                <div class="post-body">
+                    <h2><a href="#">Top 10 Cybersecurity Threats In 2024 And How To Defend Against Them</a></h2>
+                    <div class="post-meta">
+                        <span><i class="fas fa-user"></i> By @admin@</span>
+                        <span><i class="far fa-clock"></i> November 15, 2024</span>
+                    </div>
+                    <p class="post-excerpt">
+                        As we step into 2024, the digital landscape continues to evolve, and with it comes a host of sophisticated cyber threats. Cybercriminals are becoming more innovative, and staying ahead requires constant vigilance and a proactive approach to cybersecurity. In this post, we’ll explore the top 10 cybersecurity threats for 2024 and how you can protect [...]
+                    </p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </article>
+
+            <!-- Post 2 with image -->
+            <article class="post-card">
+                <img src="./images/Come Rimuovere Genieo (SearchMine) da Mac_ Guida Aggiornata 2026.jfif" alt="Cyber threat monitoring" class="post-image">
+                <div class="post-body">
+                    <h2><a href="#">Why Penetration Testing Is Critical For Your Business In 2024</a></h2>
+                    <div class="post-meta">
+                        <span><i class="fas fa-user"></i> By @admin@</span>
+                        <span><i class="far fa-clock"></i> November 15, 2024</span>
+                    </div>
+                    <p class="post-excerpt">
+                        In today’s ever-evolving cyber threat landscape, staying ahead of potential attackers is more important than ever. Cybercriminals are constantly developing new methods to exploit vulnerabilities in networks, applications, and systems. This is where penetration testing becomes a crucial component of your cybersecurity strategy. In 2024, the stakes have never been higher, and understanding the importance [...]
+                    </p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </article>
+
+            <!-- Post 3 with image -->
+            <article class="post-card">
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1000" alt="Data Protection" class="post-image">
+                <div class="post-body">
+                    <h2><a href="#" style="color:#ef4444;">Key Topics To Cover In Your Cybersecurity Training</a></h2>
+                    <div class="post-meta">
+                        <span><i class="fas fa-user"></i> By @admin@</span>
+                        <span><i class="far fa-clock"></i> November 15, 2024</span>
+                    </div>
+                    <p class="post-excerpt">
+                        Effective cybersecurity training should be tailored to your organization’s specific needs and risks, but there are some universal topics that all employees should be familiar with: Phishing Awareness: Employees should learn how to recognize and respond to phishing emails, SMS phishing (smishing), and voice phishing (vishing) attacks. This includes understanding what red flags to look [...]
+                    </p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- RIGHT: Sidebar -->
+        <aside class="sidebar">
+
+            <!-- Search -->
+            <div class="widget">
+                <h3>Search</h3>
+                <form class="search-form" onsubmit="return false;">
+                    <input type="text" placeholder="">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+
+            <!-- Recent Posts -->
+            <div class="widget">
+                <h3>Recent Posts</h3>
+                <ul class="recent-posts">
+                    <li><a href="#">Top 10 Cybersecurity Threats in 2024 and How to Defend Against Them</a></li>
+                    <li><a href="#">Why Penetration Testing is Critical for Your Business in 2024</a></li>
+                    <li><a href="#">Key Topics to Cover in Your Cybersecurity Training</a></li>
+                </ul>
+            </div>
+
+            <!-- Recent Comments -->
+            <div class="widget">
+                <h3>Recent Comments</h3>
+                <p class="no-comments">No comments to show.</p>
+            </div>
+
+            <!-- Archives -->
+            <div class="widget">
+                <h3>Archives</h3>
+                <ul class="widget-list">
+                    <li><a href="#">November 2024</a></li>
+                </ul>
+            </div>
+
+            <!-- Categories -->
+            <div class="widget">
+                <h3>Categories</h3>
+                <ul class="widget-list">
+                    <li><a href="#">Data Security</a></li>
+                    <li><a href="#">Network Security</a></li>
+                    <li><a href="#">Uncategorized</a></li>
+                </ul>
+            </div>
+
+            <!-- Tags Cloud -->
+            <div class="widget">
+                <h3>Tags Cloud</h3>
+                <div class="tags-cloud"></div>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                        <img src="./images/BYTE SHIELD LOGO.fw.png" alt="">
+                    
+                    BYTE SHIELD
+                </div>
+                <p>Cyber security training, consulting and Penetration testing services for web applications and networks</p>
+                <div class="footer-contact">
+                    <p><strong>CALL:</strong> 07033333911</p>
+                    <p><strong>EMAIL:</strong> mohas2k@byteshields.com</p>
+                    <p><strong>ADDRESS:</strong> Suite 207 Elyon Plaza<br>FHA Gwarimpa Estate</p>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Network Security</a></li>
+                    <li><a href="#">Database Security</a></li>
+                    <li><a href="#">Web Security</a></li>
+                    <li><a href="#">Locker Security</a></li>
+                    <li><a href="#">Data Security</a></li>
+                    <li><a href="#">Cloud Security</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col newsletter">
+                <h4>Subscribe to Newsletter</h4>
+                <p class="social-label">Follow on social media:</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            Copyright © Byte Shields 2024. All rights reserved
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

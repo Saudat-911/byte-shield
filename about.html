@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Byte Shield</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #fff;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: #0a0e27;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #60a5fa;
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #ef4444;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 22px;
+            color: #fff;
+            font-size: 1.15rem;
+        }
+
+        .header-icons i {
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .header-icons i:hover {
+            color: #60a5fa;
+        }
+
+        /* ========== ABOUT HERO SECTION ========== */
+        .about-section {
+            padding: 100px 80px 110px;
+            background: #fff;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: 70px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::after {
+            content: '';
+            position: absolute;
+            right: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 420px;
+            height: 420px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 5 L90 25 L90 75 L50 95 L10 75 L10 25 Z" fill="none" stroke="%23e2e8f0" stroke-width="1.5"/></svg>') center/contain no-repeat;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .about-images {
+            position: relative;
+            height: 520px;
+        }
+
+        .about-img-main {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 340px;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+            z-index: 1;
+        }
+
+        .about-img-code {
+            position: absolute;
+            top: 110px;
+            left: 220px;
+            width: 280px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+            z-index: 2;
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: 70px;
+            left: 160px;
+            width: 130px;
+            height: 130px;
+            background: linear-gradient(145deg, #7c3aed, #db2777);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            z-index: 5;
+            box-shadow: 0 12px 35px rgba(124, 58, 237, 0.45);
+            border: 6px solid #fff;
+        }
+
+        .experience-badge span {
+            font-size: 2.1rem;
+            line-height: 1;
+        }
+
+        .experience-badge small {
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 4px;
+            line-height: 1.2;
+        }
+
+        .about-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-content .section-tag {
+            color: #3b82f6;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .about-content h1 {
+            font-size: 2.9rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+
+        .about-content > p {
+            color: #64748b;
+            font-size: 1.08rem;
+            margin-bottom: 32px;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 500;
+            color: #1e293b;
+            font-size: 1.02rem;
+        }
+
+        .checklist-item i {
+            color: #3b82f6;
+            font-size: 1.15rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #1e40af, #dc2626);
+            color: #fff;
+            padding: 15px 34px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-block;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.35);
+        }
+
+        /* ========== SOLUTIONS SECTION ========== */
+        .solutions {
+            background: #0a0e27;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 560px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solutions-left {
+            padding: 90px 70px 90px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .solutions-left::before {
+            content: '';
+            position: absolute;
+            left: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 380px;
+            height: 380px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 8 L88 28 L88 72 L50 92 L12 72 L12 28 Z" fill="none" stroke="%231e293b" stroke-width="3"/></svg>') center/contain no-repeat;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .solutions-left h2 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .solutions-left p {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            max-width: 480px;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .stat-circle {
+            text-align: center;
+        }
+
+        .stat-circle .circle {
+            width: 110px;
+            height: 110px;
+            border: 3px solid #ef4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stat-circle p {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            line-height: 1.3;
+            margin: 0;
+        }
+
+        .solutions-right {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solutions-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .solutions-logo {
+            position: absolute;
+            top: 0px;
+            right: 50px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .solutions-logo .inner {
+            width: 140px;
+            height: 140px;
+            border: 4px solid #1e40af;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .solutions-logo .shield {
+            font-size: 2.4rem;
+            color: #1e40af;
+            margin-bottom: 4px;
+        }
+
+        .solutions-logo span {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e40af;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== BLOG ========== */
+        .blog {
+            padding: 100px 80px;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .blog .section-tag {
+            color: #3b82f6;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .blog h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 60px;
+            color: #0f172a;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: left;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+            transition: transform 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .blog-card-body {
+            padding: 26px 24px 30px;
+        }
+
+        .blog-meta {
+            color: #3b82f6;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .blog-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .blog-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .blog-card .read-more {
+            color: #3b82f6;
+            font-size: 1.2rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.25s;
+        }
+
+        .blog-card .read-more:hover {
+            transform: translateX(5px);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0a0e27;
+            color: #cbd5e1;
+            padding: 0;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr 1.1fr;
+            gap: 0;
+        }
+
+        .footer-brand {
+            background: linear-gradient(160deg, #7c3aed 0%, #db2777 100%);
+            padding: 50px 36px;
+            color: #fff;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 22px;
+            font-size: 1.35rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            margin-bottom: 28px;
+            opacity: 0.95;
+        }
+
+        .footer-contact p {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .footer-col {
+            padding: 50px 30px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #60a5fa;
+        }
+
+        .newsletter h4 {
+            margin-bottom: 18px;
+        }
+
+        .social-label {
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            color: #e2e8f0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 14px;
+        }
+
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            border: 1.5px solid #475569;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #3b82f6;
+            border-color: #3b82f6;
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding: 22px 60px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 52px;
+            height: 52px;
+            background: #ef4444;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .about-section,
+            .solutions,
+            .blog-grid,
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+            .about-images {
+                height: 420px;
+            }
+            .about-img-main {
+                width: 280px;
+                height: 400px;
+            }
+            .about-img-code {
+                width: 240px;
+                height: 280px;
+                left: 180px;
+            }
+            header, .about-section, .blog {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+            .solutions-left {
+                padding: 60px 30px;
+            }
+            .stats-row {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="./images/BYTE SHIELD LOGO.fw.png" alt="">
+            BYTE SHIELD
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About Us</a>
+            <a href="service.html">Our Services</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="blog.html">Blog</a>
+        </nav>
+        <div class="header-icons">
+            <i class="fas fa-shopping-bag"></i>
+            <i class="fas fa-search"></i>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION (matches first screenshot) -->
+    <section class="about-section">
+        <div class="about-images">
+            <img src="./images/Headphones On, Success Off_ Unleash Your Creative Potential!.jfif" 
+                 alt="Modern office workspace" class="about-img-main">
+            <img src="./images/The Future of Cybersecurity_ Protecting Your Data in a Digital World.jfif" 
+                 alt="Code on screen" class="about-img-code">
+            <div class="experience-badge">
+                <span>10+</span>
+                <small>Years of<br>Experience</small>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <div class="section-tag">About Us</div>
+            <h1>We provide Best<br>Approach To Cyber<br>Security</h1>
+            <p>At Byte Shield, we are committed to fortifying the digital landscape of businesses and individuals across Nigeria and beyond.</p>
+            
+            <div class="checklist">
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i> Cyber Security Training
+                </div>
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i> Consulting
+                </div>
+                <div class="checklist-item">
+                    <i class="fas fa-check-circle"></i> Penetration Testing Services
+                </div>
+            </div>
+
+            <a href="#contact" class="btn-primary">Get Started</a>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS SECTION (matches second screenshot) -->
+    <section class="solutions">
+        <div class="solutions-left">
+            <h2>We Provide Solutions<br>That Secures the<br>Future</h2>
+            <p>Our team of certified experts brings a wealth of experience and a passion for digital safety, ensuring that we deliver high-quality, effective, and customized security strategies for our clients.</p>
+            <p>With a strong focus on innovation and continuous improvement, Byte Shield remains at the forefront of cybersecurity advancements.</p>
+
+            <div class="stats-row">
+                <div class="stat-circle">
+                    <div class="circle">180+</div>
+                    <p>Customer Served<br>Globally</p>
+                </div>
+                <div class="stat-circle">
+                    <div class="circle">10+</div>
+                    <p>Years of<br>Experience</p>
+                </div>
+                <div class="stat-circle">
+                    <div class="circle">370+</div>
+                    <p>Cyber threats<br>solved</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="solutions-right">
+            <img src="./images/Resolve Windows DNS Server Vulnerability with KB4569509 - Critical RCE Fix.jfif" alt="Server room">
+            <div class="solutions-logo">
+                <img src="./images/BYTE SHIELD LOGO.fw.png" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG (matches third screenshot) -->
+    <section class="blog" id="blog">
+        <div class="section-tag">News & Articles</div>
+        <h2>Our Latest Blog Posts</h2>
+        
+        <div class="blog-grid">
+            <div class="blog-card">
+                <img src="./images/cyber security courses in coimbatore.jfif" alt="Data Protection">
+                <div class="blog-card-body">
+                    <div class="blog-meta">Nov 15, 2024  ·  0 Comments</div>
+                    <h3>Key Topics to Cover in Your Cybersecurity Training</h3>
+                    <p>Effective cybersecurity training should be tailored to your organization’s…</p>
+                    <a href="#" class="read-more">→</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img src="./images/1098948746600622658.jfif" alt="Penetration Testing">
+                <div class="blog-card-body">
+                    <div class="blog-meta">Nov 15, 2024  ·  0 Comments</div>
+                    <h3>Why Penetration Testing is Critical for Your Business in 2024</h3>
+                    <p>In today’s ever-evolving cyber threat landscape, staying ahead of…</p>
+                    <a href="#" class="read-more">→</a>
+                </div>
+            </div>
+            <div class="blog-card">
+                <img src="./images/6473993210984211.jfif" alt="Threats 2024">
+                <div class="blog-card-body">
+                    <div class="blog-meta">Nov 15, 2024  ·  0 Comments</div>
+                    <h3>Top 10 Cybersecurity Threats in 2024 and How to Defend Against Them</h3>
+                    <p>As we step into 2024, the digital landscape continues…</p>
+                    <a href="#" class="read-more">→</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (matches fourth screenshot) -->
+    <footer id="contact">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                        <img src="./images/BYTE SHIELD LOGO.fw.png" alt="">
+                    
+                    BYTE SHIELD
+                </div>
+                <p>Cyber security training, consulting and Penetration testing services for web applications and networks</p>
+                <div class="footer-contact">
+                    <p><strong>CALL:</strong> 07033333911</p>
+                    <p><strong>EMAIL:</strong> mohas2k@byteshields.com</p>
+                    <p><strong>ADDRESS:</strong> Suite 207 Elyon Plaza<br>FHA Gwarimpa Estate</p>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Network Security</a></li>
+                    <li><a href="#">Database Security</a></li>
+                    <li><a href="#">Web Security</a></li>
+                    <li><a href="#">Locker Security</a></li>
+                    <li><a href="#">Data Security</a></li>
+                    <li><a href="#">Cloud Security</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col newsletter">
+                <h4>Subscribe to Newsletter</h4>
+                <p class="social-label">Follow on social media:</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            Copyright © Byte Shields 2024. All rights reserved
+        </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
